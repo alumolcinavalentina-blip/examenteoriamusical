@@ -1,0 +1,926 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LM3 25-26 — Ejercicios Musicales</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Crimson+Pro:ital,wght@0,300;0,400;1,300&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #1a1208;
+    --paper: #f5f0e8;
+    --accent: #8b1a1a;
+    --staff: #2a2010;
+    --light-rule: #c8bfa8;
+    --gold: #b8860b;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    background: #f0ebe0;
+    font-family: 'Crimson Pro', Georgia, serif;
+    color: var(--ink);
+    padding: 1rem;
+  }
+
+  .page {
+    background: var(--paper);
+    max-width: 860px;
+    margin: 0 auto 2rem;
+    padding: 2rem 2rem;
+    box-shadow: 0 8px 40px rgba(0,0,0,0.5);
+    position: relative;
+    overflow-x: hidden;
+  }
+
+  .page::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 50px; bottom: 0; width: 1px;
+    background: rgba(139,26,26,0.2);
+  }
+
+  /* SVGs always scale to container width */
+  svg {
+    width: 100% !important;
+    height: auto !important;
+    overflow: visible;
+  }
+
+  .svg-scroll {
+    padding-bottom: 6px;
+    margin-bottom: 4px;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  header {
+    border-bottom: 2px solid var(--ink);
+    margin-bottom: 1.5rem;
+    padding-bottom: 0.5rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    flex-wrap: wrap;
+    gap: 0.3rem;
+  }
+
+  header h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.2rem;
+    letter-spacing: 0.03em;
+  }
+
+  header .page-num {
+    font-size: 0.85rem;
+    color: #666;
+    font-style: italic;
+  }
+
+  .exercise {
+    margin-bottom: 2rem;
+  }
+
+  .ex-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.05rem;
+    font-weight: 700;
+    color: var(--accent);
+    margin-bottom: 0.4rem;
+    padding-left: 0.2rem;
+  }
+
+  .ex-desc {
+    font-size: 0.92rem;
+    color: #444;
+    font-style: italic;
+    margin-bottom: 1rem;
+    line-height: 1.5;
+  }
+
+  .staff-label {
+    font-size: 0.78rem;
+    font-weight: 600;
+    fill: var(--accent);
+    font-family: 'Crimson Pro', serif;
+    font-style: italic;
+  }
+
+  .chord-label {
+    font-size: 0.72rem;
+    fill: #333;
+    font-family: 'Crimson Pro', serif;
+  }
+
+  .interval-label {
+    font-size: 0.65rem;
+    fill: #666;
+    font-family: 'Crimson Pro', serif;
+    font-style: italic;
+  }
+
+  .note-head { fill: var(--ink); }
+  .note-acc { fill: var(--accent); font-size: 0.9rem; font-family: serif; }
+  .staff-line { stroke: var(--staff); stroke-width: 1.2; }
+  .bar-line { stroke: var(--staff); stroke-width: 1.5; }
+  .ledger { stroke: var(--staff); stroke-width: 1.2; }
+
+  .theory-box {
+    background: rgba(139,26,26,0.05);
+    border-left: 3px solid var(--accent);
+    padding: 0.8rem 1rem;
+    margin-top: 0.5rem;
+    font-size: 0.88rem;
+    line-height: 1.7;
+  }
+
+  .theory-box strong { color: var(--accent); }
+
+  .cadence-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.8rem;
+    margin-top: 0.5rem;
+  }
+
+  .cadence-card {
+    background: rgba(139,26,26,0.04);
+    border: 1px solid rgba(139,26,26,0.2);
+    padding: 0.6rem 0.8rem;
+    border-radius: 2px;
+  }
+
+  .cadence-card h4 {
+    font-family: 'Playfair Display', serif;
+    font-size: 0.85rem;
+    color: var(--accent);
+    margin-bottom: 0.3rem;
+  }
+
+  .cadence-card p {
+    font-size: 0.82rem;
+    color: #333;
+  }
+
+  svg { display: block; }
+
+  .footnote {
+    font-size: 0.75rem;
+    color: #888;
+    font-style: italic;
+    margin-top: 0.4rem;
+  }
+</style>
+</head>
+<body>
+
+<!-- ========== PÁGINA 1 ========== -->
+<div class="page">
+  <header>
+    <h1>LM3 25–26 &nbsp;·&nbsp; Lenguaje Musical</h1>
+    <span class="page-num">1 de 2</span>
+  </header>
+
+  <!-- EJERCICIO 1 -->
+  <div class="exercise">
+    <div class="ex-title">(1) Acordes sobre Mi: disminuido, menor, mayor y aumentado</div>
+    <div class="ex-desc">Tríadas construidas sobre la nota Mi (E), en estado fundamental.</div>
+
+    <div class="svg-scroll"><svg viewBox="0 0 820 130" style="min-width:600px">
+      <!-- Clave de Sol -->
+      <text x="8" y="80" font-size="62" font-family="serif" fill="#1a1208">𝄞</text>
+
+      <!-- 4 pentagramas parciales agrupados -->
+      <!-- Pentagrama completo -->
+      <g transform="translate(0,30)">
+        <!-- Líneas del pentagrama -->
+        <line class="staff-line" x1="40" y1="20" x2="810" y2="20"/>
+        <line class="staff-line" x1="40" y1="30" x2="810" y2="30"/>
+        <line class="staff-line" x1="40" y1="40" x2="810" y2="40"/>
+        <line class="staff-line" x1="40" y1="50" x2="810" y2="50"/>
+        <line class="staff-line" x1="40" y1="60" x2="810" y2="60"/>
+
+        <!-- Barra inicial -->
+        <line class="bar-line" x1="40" y1="20" x2="40" y2="60"/>
+
+        <!-- *** ACORDE 1: Mi disminuido = Mi-Sol-Sib *** -->
+        <!-- Etiqueta -->
+        <text class="staff-label" x="80" y="10">Mi dim.</text>
+        <text class="chord-label" x="80" y="82">Mi–Sol–Si♭</text>
+        <text class="interval-label" x="80" y="92">3m + 3m</text>
+
+        <!-- Mi4 (1ª línea adicional inferior) -->
+        <line class="ledger" x1="90" y1="70" x2="118" y2="70"/>
+        <ellipse cx="104" cy="70" rx="9" ry="6.5" class="note-head"/>
+
+        <!-- Sol4 (2ª línea) -->
+        <ellipse cx="104" cy="60" rx="9" ry="6.5" class="note-head"/>
+
+        <!-- Sib4 (3ª línea) con bemol -->
+        <text x="118" y="49" class="note-acc" font-size="18" fill="#8b1a1a">♭</text>
+        <ellipse cx="104" cy="50" rx="9" ry="6.5" class="note-head"/>
+
+        <!-- Barra -->
+        <line class="bar-line" x1="210" y1="20" x2="210" y2="60"/>
+
+        <!-- *** ACORDE 2: Mi menor = Mi-Sol-Si *** -->
+        <text class="staff-label" x="225" y="10">Mi m</text>
+        <text class="chord-label" x="225" y="82">Mi–Sol–Si</text>
+        <text class="interval-label" x="225" y="92">3m + 3M</text>
+
+        <line class="ledger" x1="230" y1="70" x2="258" y2="70"/>
+        <ellipse cx="244" cy="70" rx="9" ry="6.5" class="note-head"/>
+        <ellipse cx="244" cy="60" rx="9" ry="6.5" class="note-head"/>
+        <ellipse cx="244" cy="50" rx="9" ry="6.5" class="note-head"/>
+
+        <!-- Barra -->
+        <line class="bar-line" x1="350" y1="20" x2="350" y2="60"/>
+
+        <!-- *** ACORDE 3: Mi Mayor = Mi-Sol#-Si *** -->
+        <text class="staff-label" x="365" y="10">Mi M</text>
+        <text class="chord-label" x="365" y="82">Mi–Sol♯–Si</text>
+        <text class="interval-label" x="365" y="92">3M + 3m</text>
+
+        <line class="ledger" x1="370" y1="70" x2="398" y2="70"/>
+        <ellipse cx="384" cy="70" rx="9" ry="6.5" class="note-head"/>
+        <!-- Sol# -->
+        <text x="392" y="63" class="note-acc" font-size="16" fill="#8b1a1a">♯</text>
+        <ellipse cx="384" cy="60" rx="9" ry="6.5" class="note-head"/>
+        <ellipse cx="384" cy="50" rx="9" ry="6.5" class="note-head"/>
+
+        <!-- Barra -->
+        <line class="bar-line" x1="490" y1="20" x2="490" y2="60"/>
+
+        <!-- *** ACORDE 4: Mi aumentado = Mi-Sol#-Si# *** -->
+        <text class="staff-label" x="505" y="10">Mi aum.</text>
+        <text class="chord-label" x="505" y="82">Mi–Sol♯–Si♯</text>
+        <text class="interval-label" x="505" y="92">3M + 3M</text>
+
+        <line class="ledger" x1="510" y1="70" x2="538" y2="70"/>
+        <ellipse cx="524" cy="70" rx="9" ry="6.5" class="note-head"/>
+        <text x="532" y="63" class="note-acc" font-size="16" fill="#8b1a1a">♯</text>
+        <ellipse cx="524" cy="60" rx="9" ry="6.5" class="note-head"/>
+        <text x="532" y="53" class="note-acc" font-size="16" fill="#8b1a1a">♯</text>
+        <ellipse cx="524" cy="50" rx="9" ry="6.5" class="note-head"/>
+
+        <!-- Barra final -->
+        <line class="bar-line" x1="630" y1="20" x2="630" y2="60"/>
+        <line class="bar-line" x1="633" y1="20" x2="633" y2="60"/>
+      </g>
+    </svg></div>
+  </div>
+
+  <!-- EJERCICIO 2 -->
+  <div class="exercise">
+    <div class="ex-title">(2) Acordes tétrada de Do Mayor — intervalos y nombre</div>
+    <div class="ex-desc">Los 7 grados de Do Mayor con séptima añadida (tétradas).</div>
+
+    <div class="svg-scroll"><svg viewBox="0 0 820 150" style="min-width:600px">
+      <text x="8" y="88" font-size="62" font-family="serif" fill="#1a1208">𝄞</text>
+
+      <g transform="translate(0,30)">
+        <!-- Pentagrama -->
+        <line class="staff-line" x1="40" y1="20" x2="810" y2="20"/>
+        <line class="staff-line" x1="40" y1="30" x2="810" y2="30"/>
+        <line class="staff-line" x1="40" y1="40" x2="810" y2="40"/>
+        <line class="staff-line" x1="40" y1="50" x2="810" y2="50"/>
+        <line class="staff-line" x1="40" y1="60" x2="810" y2="60"/>
+        <line class="bar-line" x1="40" y1="20" x2="40" y2="60"/>
+
+        <!-- Grado I: Do-Mi-Sol-Si  → CMaj7 -->
+        <!-- Do4 = 1ª línea adicional inferior (y=70) -->
+        <!-- Mi4 = debajo 1ª línea (y=65) -->
+        <!-- Sol4 = 2ª línea (y=60) -->
+        <!-- Si4 = 3ª espacio (y=55) -->
+        <g transform="translate(55,0)">
+          <text class="staff-label" x="-10" y="10">I</text>
+          <text class="chord-label" x="-10" y="92">CMaj7</text>
+          <text class="interval-label" x="-10" y="103">M3·m3·M3</text>
+          <line class="ledger" x1="-8" y1="70" x2="22" y2="70"/>
+          <ellipse cx="7" cy="70" rx="8" ry="6" class="note-head"/>
+          <ellipse cx="7" cy="60" rx="8" ry="6" class="note-head"/>
+          <ellipse cx="7" cy="50" rx="8" ry="6" class="note-head"/>
+          <ellipse cx="7" cy="40" rx="8" ry="6" class="note-head"/>
+        </g>
+
+        <!-- Grado II: Re-Fa-La-Do  → Dm7 -->
+        <g transform="translate(160,0)">
+          <text class="staff-label" x="-10" y="10">II</text>
+          <text class="chord-label" x="-10" y="92">Dm7</text>
+          <text class="interval-label" x="-10" y="103">m3·M3·m3</text>
+          <ellipse cx="7" cy="65" rx="8" ry="6" class="note-head"/>
+          <ellipse cx="7" cy="55" rx="8" ry="6" class="note-head"/>
+          <ellipse cx="7" cy="45" rx="8" ry="6" class="note-head"/>
+          <line class="ledger" x1="-8" y1="75" x2="22" y2="75"/>
+          <ellipse cx="7" cy="75" rx="8" ry="6" class="note-head"/>
+        </g>
+
+        <!-- Grado III: Mi-Sol-Si-Re  → Em7 -->
+        <g transform="translate(255,0)">
+          <text class="staff-label" x="-10" y="10">III</text>
+          <text class="chord-label" x="-10" y="92">Em7</text>
+          <text class="interval-label" x="-10" y="103">m3·M3·m3</text>
+          <line class="ledger" x1="-8" y1="70" x2="22" y2="70"/>
+          <ellipse cx="7" cy="70" rx="8" ry="6" class="note-head"/>
+          <ellipse cx="7" cy="60" rx="8" ry="6" class="note-head"/>
+          <ellipse cx="7" cy="50" rx="8" ry="6" class="note-head"/>
+          <ellipse cx="7" cy="40" rx="8" ry="6" class="note-head"/>
+        </g>
+
+        <!-- Grado IV: Fa-La-Do-Mi  → FMaj7 -->
+        <g transform="translate(350,0)">
+          <text class="staff-label" x="-10" y="10">IV</text>
+          <text class="chord-label" x="-10" y="92">FMaj7</text>
+          <text class="interval-label" x="-10" y="103">M3·m3·M3</text>
+          <ellipse cx="7" cy="65" rx="8" ry="6" class="note-head"/>
+          <ellipse cx="7" cy="55" rx="8" ry="6" class="note-head"/>
+          <ellipse cx="7" cy="45" rx="8" ry="6" class="note-head"/>
+          <ellipse cx="7" cy="35" rx="8" ry="6" class="note-head"/>
+        </g>
+
+        <!-- Grado V: Sol-Si-Re-Fa  → G7 -->
+        <g transform="translate(445,0)">
+          <text class="staff-label" x="-10" y="10">V</text>
+          <text class="chord-label" x="-10" y="92">G7</text>
+          <text class="interval-label" x="-10" y="103">M3·m3·m3</text>
+          <ellipse cx="7" cy="60" rx="8" ry="6" class="note-head"/>
+          <ellipse cx="7" cy="50" rx="8" ry="6" class="note-head"/>
+          <ellipse cx="7" cy="40" rx="8" ry="6" class="note-head"/>
+          <ellipse cx="7" cy="30" rx="8" ry="6" class="note-head"/>
+        </g>
+
+        <!-- Grado VI: La-Do-Mi-Sol  → Am7 -->
+        <g transform="translate(540,0)">
+          <text class="staff-label" x="-10" y="10">VI</text>
+          <text class="chord-label" x="-10" y="92">Am7</text>
+          <text class="interval-label" x="-10" y="103">m3·M3·m3</text>
+          <ellipse cx="7" cy="55" rx="8" ry="6" class="note-head"/>
+          <ellipse cx="7" cy="45" rx="8" ry="6" class="note-head"/>
+          <ellipse cx="7" cy="35" rx="8" ry="6" class="note-head"/>
+          <ellipse cx="7" cy="25" rx="8" ry="6" class="note-head"/>
+        </g>
+
+        <!-- Grado VII: Si-Re-Fa-La  → Bm7b5 -->
+        <g transform="translate(635,0)">
+          <text class="staff-label" x="-10" y="10">VII</text>
+          <text class="chord-label" x="-10" y="92">Bm7♭5</text>
+          <text class="interval-label" x="-10" y="103">m3·m3·M3</text>
+          <ellipse cx="7" cy="50" rx="8" ry="6" class="note-head"/>
+          <ellipse cx="7" cy="40" rx="8" ry="6" class="note-head"/>
+          <ellipse cx="7" cy="30" rx="8" ry="6" class="note-head"/>
+          <ellipse cx="7" cy="20" rx="8" ry="6" class="note-head"/>
+        </g>
+
+        <!-- Barra final doble -->
+        <line class="bar-line" x1="745" y1="20" x2="745" y2="60"/>
+        <line class="bar-line" x1="748" y1="20" x2="748" y2="60"/>
+      </g>
+    </svg></div>
+  </div>
+
+  <!-- EJERCICIO 3 -->
+  <div class="exercise">
+    <div class="ex-title">(3) Acordes tétrada de La menor melódica — intervalos y nombre</div>
+    <div class="ex-desc">La menor melódica ascendente: La–Si–Do–Re–Mi–Fa♯–Sol♯. Tétradas por grados.</div>
+
+    <div class="svg-scroll"><svg viewBox="0 0 820 160" style="min-width:600px">
+      <text x="8" y="95" font-size="62" font-family="serif" fill="#1a1208">𝄞</text>
+
+      <g transform="translate(0,38)">
+        <line class="staff-line" x1="40" y1="20" x2="810" y2="20"/>
+        <line class="staff-line" x1="40" y1="30" x2="810" y2="30"/>
+        <line class="staff-line" x1="40" y1="40" x2="810" y2="40"/>
+        <line class="staff-line" x1="40" y1="50" x2="810" y2="50"/>
+        <line class="staff-line" x1="40" y1="60" x2="810" y2="60"/>
+        <!-- Armadura: 1 bemol en Si (la menor natural) pero mel usa Fa# Sol# -->
+        <line class="bar-line" x1="40" y1="20" x2="40" y2="60"/>
+
+        <!-- I: La-Do-Mi-Sol# → AmM7 -->
+        <g transform="translate(55,0)">
+          <text class="staff-label" x="-10" y="10">I</text>
+          <text class="chord-label" x="-12" y="95">AmM7</text>
+          <text class="interval-label" x="-12" y="105">m3·M3·M3</text>
+          <ellipse cx="7" cy="55" rx="8" ry="6" class="note-head"/>
+          <ellipse cx="7" cy="45" rx="8" ry="6" class="note-head"/>
+          <ellipse cx="7" cy="35" rx="8" ry="6" class="note-head"/>
+          <text x="15" y="30" font-size="13" fill="#8b1a1a">♯</text>
+          <ellipse cx="7" cy="25" rx="8" ry="6" class="note-head"/>
+        </g>
+
+        <!-- II: Si-Re-Fa#-La → Bm7 -->
+        <g transform="translate(155,0)">
+          <text class="staff-label" x="-10" y="10">II</text>
+          <text class="chord-label" x="-12" y="95">Bm7</text>
+          <text class="interval-label" x="-12" y="105">m3·M3·m3</text>
+          <ellipse cx="7" cy="50" rx="8" ry="6" class="note-head"/>
+          <ellipse cx="7" cy="40" rx="8" ry="6" class="note-head"/>
+          <text x="15" y="35" font-size="13" fill="#8b1a1a">♯</text>
+          <ellipse cx="7" cy="30" rx="8" ry="6" class="note-head"/>
+          <ellipse cx="7" cy="20" rx="8" ry="6" class="note-head"/>
+        </g>
+
+        <!-- III: Do-Mi-Sol#-Si → CMaj7#5 (aum. maj 7) -->
+        <g transform="translate(255,0)">
+          <text class="staff-label" x="-10" y="10">III</text>
+          <text class="chord-label" x="-12" y="95">CaugM7</text>
+          <text class="interval-label" x="-12" y="105">M3·M3·m3</text>
+          <ellipse cx="7" cy="45" rx="8" ry="6" class="note-head"/>
+          <ellipse cx="7" cy="35" rx="8" ry="6" class="note-head"/>
+          <text x="15" y="30" font-size="13" fill="#8b1a1a">♯</text>
+          <ellipse cx="7" cy="25" rx="8" ry="6" class="note-head"/>
+          <ellipse cx="7" cy="15" rx="8" ry="6" class="note-head"/>
+        </g>
+
+        <!-- IV: Re-Fa#-La-Do → D7 -->
+        <g transform="translate(355,0)">
+          <text class="staff-label" x="-10" y="10">IV</text>
+          <text class="chord-label" x="-12" y="95">D7</text>
+          <text class="interval-label" x="-12" y="105">M3·m3·m3</text>
+          <ellipse cx="7" cy="40" rx="8" ry="6" class="note-head"/>
+          <text x="15" y="35" font-size="13" fill="#8b1a1a">♯</text>
+          <ellipse cx="7" cy="30" rx="8" ry="6" class="note-head"/>
+          <ellipse cx="7" cy="20" rx="8" ry="6" class="note-head"/>
+          <ellipse cx="7" cy="10" rx="8" ry="6" class="note-head"/>
+        </g>
+
+        <!-- V: Mi-Sol#-Si-Re → E7 -->
+        <g transform="translate(455,0)">
+          <text class="staff-label" x="-10" y="10">V</text>
+          <text class="chord-label" x="-12" y="95">E7</text>
+          <text class="interval-label" x="-12" y="105">M3·m3·m3</text>
+          <line class="ledger" x1="-8" y1="70" x2="22" y2="70"/>
+          <ellipse cx="7" cy="70" rx="8" ry="6" class="note-head"/>
+          <text x="15" y="63" font-size="13" fill="#8b1a1a">♯</text>
+          <ellipse cx="7" cy="60" rx="8" ry="6" class="note-head"/>
+          <ellipse cx="7" cy="50" rx="8" ry="6" class="note-head"/>
+          <ellipse cx="7" cy="40" rx="8" ry="6" class="note-head"/>
+        </g>
+
+        <!-- VI: Fa#-La-Do-Mi → F#m7b5 -->
+        <g transform="translate(555,0)">
+          <text class="staff-label" x="-10" y="10">VI</text>
+          <text class="chord-label" x="-12" y="95">F♯m7♭5</text>
+          <text class="interval-label" x="-12" y="105">m3·m3·M3</text>
+          <text x="-12" y="63" font-size="13" fill="#8b1a1a">♯</text>
+          <ellipse cx="7" cy="65" rx="8" ry="6" class="note-head"/>
+          <ellipse cx="7" cy="55" rx="8" ry="6" class="note-head"/>
+          <ellipse cx="7" cy="45" rx="8" ry="6" class="note-head"/>
+          <ellipse cx="7" cy="35" rx="8" ry="6" class="note-head"/>
+        </g>
+
+        <!-- VII: Sol#-Si-Re-Fa# → G#7b5 (semidism) -->
+        <g transform="translate(652,0)">
+          <text class="staff-label" x="-10" y="10">VII</text>
+          <text class="chord-label" x="-12" y="95">G♯7♭5</text>
+          <text class="interval-label" x="-12" y="105">m3·m3·M3</text>
+          <text x="-12" y="60" font-size="13" fill="#8b1a1a">♯</text>
+          <ellipse cx="7" cy="60" rx="8" ry="6" class="note-head"/>
+          <ellipse cx="7" cy="50" rx="8" ry="6" class="note-head"/>
+          <ellipse cx="7" cy="40" rx="8" ry="6" class="note-head"/>
+          <text x="15" y="35" font-size="13" fill="#8b1a1a">♯</text>
+          <ellipse cx="7" cy="30" rx="8" ry="6" class="note-head"/>
+        </g>
+
+        <line class="bar-line" x1="755" y1="20" x2="755" y2="60"/>
+        <line class="bar-line" x1="758" y1="20" x2="758" y2="60"/>
+      </g>
+    </svg></div>
+  </div>
+
+  <!-- EJERCICIO 4 -->
+  <div class="exercise">
+    <div class="ex-title">(4) Los cuatro tipos de cadencias — grados y ejemplo en Do Mayor</div>
+
+    <div class="cadence-grid">
+      <div class="cadence-card">
+        <h4>Cadencia Auténtica Perfecta</h4>
+        <p>Grados: <strong>V → I</strong><br>
+        Ejemplo: <em>Sol7 → Do</em><br>
+        La dominante resuelve en la tónica. Ambos acordes en estado fundamental, soprano en tónica. Sensación de reposo total.</p>
+      </div>
+      <div class="cadence-card">
+        <h4>Cadencia Auténtica Imperfecta</h4>
+        <p>Grados: <strong>V → I</strong> (inversión o distinta posición)<br>
+        Ejemplo: <em>Sol7 → Do</em> (con acorde invertido)<br>
+        Igual que la perfecta pero sin la soprano en tónica o con inversiones. Menos conclusiva.</p>
+      </div>
+      <div class="cadence-card">
+        <h4>Cadencia Plagal</h4>
+        <p>Grados: <strong>IV → I</strong><br>
+        Ejemplo: <em>Fa → Do</em><br>
+        Movimiento subdominante–tónica. Sonido solemne, religioso ("Amén").</p>
+      </div>
+      <div class="cadence-card">
+        <h4>Cadencia Rota (Evitada)</h4>
+        <p>Grados: <strong>V → VI</strong><br>
+        Ejemplo: <em>Sol7 → La m</em><br>
+        La dominante no resuelve donde se espera. Crea sorpresa y continuidad.</p>
+      </div>
+    </div>
+
+    <div style="margin-top:0.8rem;" class="theory-box">
+      <strong>Media cadencia:</strong> cualquier acorde → <strong>V</strong>. Ejemplo: <em>Do → Sol7</em>. Sensación de pregunta abierta, no hay reposo.
+    </div>
+  </div>
+
+</div><!-- fin página 1 -->
+
+
+<!-- ========== PÁGINA 2 ========== -->
+<div class="page">
+  <header>
+    <h1>LM3 25–26 &nbsp;·&nbsp; Lenguaje Musical</h1>
+    <span class="page-num">2 de 2</span>
+  </header>
+
+  <!-- EJERCICIO 5 -->
+  <div class="exercise">
+    <div class="ex-title">(5) Estado fundamental e inversiones de 5 acordes</div>
+    <div class="ex-desc">Do Mayor · Re menor · Sol7 · Sol7 Mayor (SolMaj7) · Sol menor 7</div>
+
+    <!-- Do Mayor: tríada, 3 inversiones como cuatríada con añadido -->
+    <!-- Mostraremos en 2 filas de pentagramas -->
+
+    <div class="svg-scroll"><svg viewBox="0 0 820 145" style="min-width:600px">
+      <text x="5" y="88" font-size="58" font-family="serif" fill="#1a1208">𝄞</text>
+      <g transform="translate(0,30)">
+        <line class="staff-line" x1="40" y1="20" x2="810" y2="20"/>
+        <line class="staff-line" x1="40" y1="30" x2="810" y2="30"/>
+        <line class="staff-line" x1="40" y1="40" x2="810" y2="40"/>
+        <line class="staff-line" x1="40" y1="50" x2="810" y2="50"/>
+        <line class="staff-line" x1="40" y1="60" x2="810" y2="60"/>
+        <line class="bar-line" x1="40" y1="20" x2="40" y2="60"/>
+
+        <!-- ============ DO MAYOR ============ -->
+        <text class="staff-label" x="45" y="10" font-size="10">DO MAYOR</text>
+
+        <!-- EF: Do-Mi-Sol -->
+        <g transform="translate(55,0)">
+          <text class="chord-label" x="-8" y="93">EF</text>
+          <line class="ledger" x1="-6" y1="70" x2="22" y2="70"/>
+          <ellipse cx="7" cy="70" rx="8" ry="6" class="note-head"/>
+          <ellipse cx="7" cy="60" rx="8" ry="6" class="note-head"/>
+          <ellipse cx="7" cy="50" rx="8" ry="6" class="note-head"/>
+        </g>
+
+        <!-- 1ª inv: Mi-Sol-Do -->
+        <g transform="translate(105,0)">
+          <text class="chord-label" x="-8" y="93">1ª inv</text>
+          <line class="ledger" x1="-6" y1="70" x2="22" y2="70"/>
+          <ellipse cx="7" cy="70" rx="8" ry="6" class="note-head"/><!-- Do en ledger (bajo) -->
+          <ellipse cx="7" cy="60" rx="8" ry="6" class="note-head"/><!-- Mi -->
+          <!-- Espera: en 1ª inv el bajo es Mi -->
+          <!-- Mi bajo (ledger bajo Sol abajo) -->
+        </g>
+        <!-- Reescrito correcto: 1ª inv bajo=Mi -->
+        <g transform="translate(105,0)">
+          <line class="ledger" x1="-6" y1="70" x2="22" y2="70"/>
+          <ellipse cx="7" cy="70" rx="8" ry="6" class="note-head" fill="#f5f0e8"/><!-- borrar anterior -->
+          <ellipse cx="7" cy="60" rx="8" ry="6" class="note-head" fill="#f5f0e8"/>
+        </g>
+        <g transform="translate(105,0)">
+          <ellipse cx="7" cy="70" rx="8" ry="6" class="note-head"/><!-- Mi4 -->
+          <ellipse cx="7" cy="60" rx="8" ry="6" class="note-head"/><!-- Sol4 -->
+          <line class="ledger" x1="-5" y1="75" x2="21" y2="75"/>
+          <ellipse cx="7" cy="75" rx="8" ry="6" class="note-head"/><!-- Do5 arriba -->
+        </g>
+
+        <!-- 2ª inv: Sol-Do-Mi -->
+        <g transform="translate(155,0)">
+          <text class="chord-label" x="-8" y="93">2ª inv</text>
+          <ellipse cx="7" cy="60" rx="8" ry="6" class="note-head"/><!-- Sol4 -->
+          <ellipse cx="7" cy="50" rx="8" ry="6" class="note-head"/><!-- Do5 -->
+          <ellipse cx="7" cy="40" rx="8" ry="6" class="note-head"/><!-- Mi5 -->
+        </g>
+
+        <line class="bar-line" x1="205" y1="20" x2="205" y2="60"/>
+
+        <!-- ============ RE MENOR ============ -->
+        <text class="staff-label" x="210" y="10" font-size="10">RE MENOR</text>
+
+        <!-- EF: Re-Fa-La -->
+        <g transform="translate(220,0)">
+          <text class="chord-label" x="-8" y="93">EF</text>
+          <ellipse cx="7" cy="65" rx="8" ry="6" class="note-head"/>
+          <ellipse cx="7" cy="55" rx="8" ry="6" class="note-head"/>
+          <ellipse cx="7" cy="45" rx="8" ry="6" class="note-head"/>
+        </g>
+        <!-- 1ª inv: Fa-La-Re -->
+        <g transform="translate(265,0)">
+          <text class="chord-label" x="-8" y="93">1ª inv</text>
+          <ellipse cx="7" cy="55" rx="8" ry="6" class="note-head"/><!-- Fa -->
+          <ellipse cx="7" cy="45" rx="8" ry="6" class="note-head"/><!-- La -->
+          <ellipse cx="7" cy="35" rx="8" ry="6" class="note-head"/><!-- Re -->
+        </g>
+        <!-- 2ª inv: La-Re-Fa -->
+        <g transform="translate(310,0)">
+          <text class="chord-label" x="-8" y="93">2ª inv</text>
+          <ellipse cx="7" cy="45" rx="8" ry="6" class="note-head"/><!-- La -->
+          <ellipse cx="7" cy="35" rx="8" ry="6" class="note-head"/><!-- Re -->
+          <ellipse cx="7" cy="25" rx="8" ry="6" class="note-head"/><!-- Fa -->
+        </g>
+
+        <line class="bar-line" x1="358" y1="20" x2="358" y2="60"/>
+
+        <!-- ============ SOL7 ============ -->
+        <text class="staff-label" x="363" y="10" font-size="10">SOL 7ª</text>
+
+        <!-- EF: Sol-Si-Re-Fa -->
+        <g transform="translate(373,0)">
+          <text class="chord-label" x="-8" y="93">EF</text>
+          <ellipse cx="7" cy="60" rx="8" ry="6" class="note-head"/>
+          <ellipse cx="7" cy="50" rx="8" ry="6" class="note-head"/>
+          <ellipse cx="7" cy="40" rx="8" ry="6" class="note-head"/>
+          <ellipse cx="7" cy="30" rx="8" ry="6" class="note-head"/>
+        </g>
+        <!-- 1ª inv: Si-Re-Fa-Sol -->
+        <g transform="translate(408,0)">
+          <text class="chord-label" x="-8" y="93">1ª</text>
+          <ellipse cx="7" cy="50" rx="8" ry="6" class="note-head"/>
+          <ellipse cx="7" cy="40" rx="8" ry="6" class="note-head"/>
+          <ellipse cx="7" cy="30" rx="8" ry="6" class="note-head"/>
+          <ellipse cx="7" cy="20" rx="8" ry="6" class="note-head"/>
+        </g>
+        <!-- 2ª inv: Re-Fa-Sol-Si -->
+        <g transform="translate(443,0)">
+          <text class="chord-label" x="-8" y="93">2ª</text>
+          <ellipse cx="7" cy="40" rx="8" ry="6" class="note-head"/>
+          <ellipse cx="7" cy="30" rx="8" ry="6" class="note-head"/>
+          <ellipse cx="7" cy="20" rx="8" ry="6" class="note-head"/>
+          <ellipse cx="7" cy="10" rx="8" ry="6" class="note-head"/>
+        </g>
+        <!-- 3ª inv: Fa-Sol-Si-Re -->
+        <g transform="translate(478,0)">
+          <text class="chord-label" x="-8" y="93">3ª</text>
+          <ellipse cx="7" cy="30" rx="8" ry="6" class="note-head"/>
+          <ellipse cx="7" cy="20" rx="8" ry="6" class="note-head"/>
+          <ellipse cx="7" cy="10" rx="8" ry="6" class="note-head"/>
+          <ellipse cx="7" cy="0" rx="8" ry="6" class="note-head"/>
+        </g>
+
+        <line class="bar-line" x1="520" y1="20" x2="520" y2="60"/>
+
+        <!-- ============ SOL MAJ7 ============ -->
+        <text class="staff-label" x="525" y="10" font-size="10">SOL Maj7</text>
+        <!-- EF: Sol-Si-Re-Fa# -->
+        <g transform="translate(535,0)">
+          <text class="chord-label" x="-8" y="93">EF</text>
+          <ellipse cx="7" cy="60" rx="8" ry="6" class="note-head"/>
+          <ellipse cx="7" cy="50" rx="8" ry="6" class="note-head"/>
+          <ellipse cx="7" cy="40" rx="8" ry="6" class="note-head"/>
+          <text x="15" y="34" font-size="12" fill="#8b1a1a">♯</text>
+          <ellipse cx="7" cy="30" rx="8" ry="6" class="note-head"/>
+        </g>
+        <!-- 1ª -->
+        <g transform="translate(570,0)">
+          <text class="chord-label" x="-8" y="93">1ª</text>
+          <ellipse cx="7" cy="50" rx="8" ry="6" class="note-head"/>
+          <ellipse cx="7" cy="40" rx="8" ry="6" class="note-head"/>
+          <text x="15" y="24" font-size="12" fill="#8b1a1a">♯</text>
+          <ellipse cx="7" cy="30" rx="8" ry="6" class="note-head"/>
+          <ellipse cx="7" cy="20" rx="8" ry="6" class="note-head"/>
+        </g>
+        <!-- 2ª -->
+        <g transform="translate(605,0)">
+          <text class="chord-label" x="-8" y="93">2ª</text>
+          <ellipse cx="7" cy="40" rx="8" ry="6" class="note-head"/>
+          <text x="15" y="24" font-size="12" fill="#8b1a1a">♯</text>
+          <ellipse cx="7" cy="30" rx="8" ry="6" class="note-head"/>
+          <ellipse cx="7" cy="20" rx="8" ry="6" class="note-head"/>
+          <ellipse cx="7" cy="10" rx="8" ry="6" class="note-head"/>
+        </g>
+        <!-- 3ª -->
+        <g transform="translate(640,0)">
+          <text class="chord-label" x="-8" y="93">3ª</text>
+          <text x="15" y="14" font-size="12" fill="#8b1a1a">♯</text>
+          <ellipse cx="7" cy="30" rx="8" ry="6" class="note-head"/>
+          <ellipse cx="7" cy="20" rx="8" ry="6" class="note-head"/>
+          <ellipse cx="7" cy="10" rx="8" ry="6" class="note-head"/>
+          <ellipse cx="7" cy="0" rx="8" ry="6" class="note-head"/>
+        </g>
+
+        <line class="bar-line" x1="690" y1="20" x2="690" y2="60"/>
+        <!-- ============ SOL m7 ============ -->
+        <text class="staff-label" x="695" y="10" font-size="10">SOL m7</text>
+        <!-- EF: Sol-Sib-Re-Fa -->
+        <g transform="translate(700,0)">
+          <text class="chord-label" x="-8" y="93">EF</text>
+          <ellipse cx="7" cy="60" rx="8" ry="6" class="note-head"/>
+          <text x="15" y="53" font-size="12" fill="#8b1a1a">♭</text>
+          <ellipse cx="7" cy="50" rx="8" ry="6" class="note-head"/>
+          <ellipse cx="7" cy="40" rx="8" ry="6" class="note-head"/>
+          <ellipse cx="7" cy="30" rx="8" ry="6" class="note-head"/>
+        </g>
+
+        <line class="bar-line" x1="760" y1="20" x2="760" y2="60"/>
+        <line class="bar-line" x1="763" y1="20" x2="763" y2="60"/>
+      </g>
+    </svg></div>
+
+    <p class="footnote">* Sol menor 7 (Gm7): Sol–Si♭–Re–Fa. Inversiones siguen el mismo patrón que Sol7 pero con Si♭.</p>
+  </div>
+
+  <!-- EJERCICIO 6 -->
+  <div class="exercise">
+    <div class="ex-title">(6) Los cuatro tipos de escalas mayores y menores</div>
+    <div class="ex-desc">Escalas en Do Mayor / La menor (relativa). Se muestran las 4 formas.</div>
+
+    <!-- Escala 1: Do Mayor -->
+    <div class="svg-scroll"><svg viewBox="0 0 820 105" style="min-width:600px">
+      <text x="5" y="68" font-size="50" font-family="serif" fill="#1a1208">𝄞</text>
+      <text x="42" y="15" class="staff-label" font-size="11">1. Do Mayor (escala mayor diatónica)</text>
+      <g transform="translate(0,20)">
+        <line class="staff-line" x1="40" y1="20" x2="810" y2="20"/>
+        <line class="staff-line" x1="40" y1="30" x2="810" y2="30"/>
+        <line class="staff-line" x1="40" y1="40" x2="810" y2="40"/>
+        <line class="staff-line" x1="40" y1="50" x2="810" y2="50"/>
+        <line class="staff-line" x1="40" y1="60" x2="810" y2="60"/>
+        <line class="bar-line" x1="40" y1="20" x2="40" y2="60"/>
+
+        <!-- Do Re Mi Fa Sol La Si Do -->
+        <!-- Posiciones en el pentagrama (clave de Sol): -->
+        <!-- Do4=ledger inferior (y=70), Re4=y=65, Mi4=y=60(1ªlín), Fa4=y=55, Sol4=y=50(2ªlín), La4=y=45, Si4=y=40(3ªlín), Do5=y=35 -->
+        <line class="ledger" x1="48" y1="70" x2="76" y2="70"/>
+        <ellipse cx="62" cy="70" rx="8" ry="5.5" class="note-head"/> <!-- Do4 -->
+        <text x="54" y="84" class="chord-label">Do</text>
+
+        <ellipse cx="132" cy="65" rx="8" ry="5.5" class="note-head"/> <!-- Re4 -->
+        <text x="124" y="84" class="chord-label">Re</text>
+
+        <ellipse cx="202" cy="60" rx="8" ry="5.5" class="note-head"/> <!-- Mi4 -->
+        <text x="194" y="84" class="chord-label">Mi</text>
+
+        <ellipse cx="272" cy="55" rx="8" ry="5.5" class="note-head"/> <!-- Fa4 -->
+        <text x="264" y="84" class="chord-label">Fa</text>
+
+        <ellipse cx="342" cy="50" rx="8" ry="5.5" class="note-head"/> <!-- Sol4 -->
+        <text x="333" y="84" class="chord-label">Sol</text>
+
+        <ellipse cx="412" cy="45" rx="8" ry="5.5" class="note-head"/> <!-- La4 -->
+        <text x="404" y="84" class="chord-label">La</text>
+
+        <ellipse cx="482" cy="40" rx="8" ry="5.5" class="note-head"/> <!-- Si4 -->
+        <text x="474" y="84" class="chord-label">Si</text>
+
+        <ellipse cx="552" cy="35" rx="8" ry="5.5" class="note-head"/> <!-- Do5 -->
+        <text x="543" y="84" class="chord-label">Do</text>
+
+        <!-- Marcas de semitonos -->
+        <text x="237" y="88" font-size="9" fill="#8b1a1a">↑½</text>
+        <text x="517" y="88" font-size="9" fill="#8b1a1a">↑½</text>
+
+        <line class="bar-line" x1="600" y1="20" x2="600" y2="60"/>
+        <line class="bar-line" x1="603" y1="20" x2="603" y2="60"/>
+      </g>
+    </svg></div>
+
+    <!-- Escala 2: La menor natural -->
+    <svg width="820" height="105" viewBox="0 0 820 105" style="margin-top:0.5rem">
+      <text x="5" y="68" font-size="50" font-family="serif" fill="#1a1208">𝄞</text>
+      <text x="42" y="15" class="staff-label" font-size="11">2. La menor natural (aeolia)</text>
+      <g transform="translate(0,20)">
+        <line class="staff-line" x1="40" y1="20" x2="810" y2="20"/>
+        <line class="staff-line" x1="40" y1="30" x2="810" y2="30"/>
+        <line class="staff-line" x1="40" y1="40" x2="810" y2="40"/>
+        <line class="staff-line" x1="40" y1="50" x2="810" y2="50"/>
+        <line class="staff-line" x1="40" y1="60" x2="810" y2="60"/>
+        <line class="bar-line" x1="40" y1="20" x2="40" y2="60"/>
+        <!-- La4=y45, Si4=y40, Do5=y35, Re5=y30, Mi5=y25, Fa5=y20, Sol5=y15, La5=y10 -->
+        <ellipse cx="62" cy="45" rx="8" ry="5.5" class="note-head"/>
+        <text x="54" y="84" class="chord-label">La</text>
+        <ellipse cx="132" cy="40" rx="8" ry="5.5" class="note-head"/>
+        <text x="124" y="84" class="chord-label">Si</text>
+        <ellipse cx="202" cy="35" rx="8" ry="5.5" class="note-head"/>
+        <text x="194" y="84" class="chord-label">Do</text>
+        <ellipse cx="272" cy="30" rx="8" ry="5.5" class="note-head"/>
+        <text x="264" y="84" class="chord-label">Re</text>
+        <ellipse cx="342" cy="25" rx="8" ry="5.5" class="note-head"/>
+        <text x="333" y="84" class="chord-label">Mi</text>
+        <ellipse cx="412" cy="20" rx="8" ry="5.5" class="note-head"/>
+        <text x="404" y="84" class="chord-label">Fa</text>
+        <ellipse cx="482" cy="15" rx="8" ry="5.5" class="note-head"/>
+        <text x="474" y="84" class="chord-label">Sol</text>
+        <ellipse cx="552" cy="10" rx="8" ry="5.5" class="note-head"/>
+        <text x="543" y="84" class="chord-label">La</text>
+        <text x="167" y="88" font-size="9" fill="#8b1a1a">↑½</text>
+        <text x="377" y="88" font-size="9" fill="#8b1a1a">↑½</text>
+        <line class="bar-line" x1="600" y1="20" x2="600" y2="60"/>
+        <line class="bar-line" x1="603" y1="20" x2="603" y2="60"/>
+      </g>
+    </svg></div>
+
+    <!-- Escala 3: La menor armónica -->
+    <svg width="820" height="110" viewBox="0 0 820 110" style="margin-top:0.5rem">
+      <text x="5" y="68" font-size="50" font-family="serif" fill="#1a1208">𝄞</text>
+      <text x="42" y="15" class="staff-label" font-size="11">3. La menor armónica (Sol♯)</text>
+      <g transform="translate(0,20)">
+        <line class="staff-line" x1="40" y1="20" x2="810" y2="20"/>
+        <line class="staff-line" x1="40" y1="30" x2="810" y2="30"/>
+        <line class="staff-line" x1="40" y1="40" x2="810" y2="40"/>
+        <line class="staff-line" x1="40" y1="50" x2="810" y2="50"/>
+        <line class="staff-line" x1="40" y1="60" x2="810" y2="60"/>
+        <line class="bar-line" x1="40" y1="20" x2="40" y2="60"/>
+        <ellipse cx="62" cy="45" rx="8" ry="5.5" class="note-head"/>
+        <text x="54" y="88" class="chord-label">La</text>
+        <ellipse cx="132" cy="40" rx="8" ry="5.5" class="note-head"/>
+        <text x="124" y="88" class="chord-label">Si</text>
+        <ellipse cx="202" cy="35" rx="8" ry="5.5" class="note-head"/>
+        <text x="194" y="88" class="chord-label">Do</text>
+        <ellipse cx="272" cy="30" rx="8" ry="5.5" class="note-head"/>
+        <text x="264" y="88" class="chord-label">Re</text>
+        <ellipse cx="342" cy="25" rx="8" ry="5.5" class="note-head"/>
+        <text x="333" y="88" class="chord-label">Mi</text>
+        <ellipse cx="412" cy="20" rx="8" ry="5.5" class="note-head"/>
+        <text x="404" y="88" class="chord-label">Fa</text>
+        <!-- Sol# -->
+        <text x="468" y="18" font-size="13" fill="#8b1a1a">♯</text>
+        <ellipse cx="482" cy="15" rx="8" ry="5.5" class="note-head"/>
+        <text x="474" y="88" class="chord-label">Sol♯</text>
+        <ellipse cx="552" cy="10" rx="8" ry="5.5" class="note-head"/>
+        <text x="543" y="88" class="chord-label">La</text>
+        <text x="167" y="92" font-size="9" fill="#8b1a1a">↑½</text>
+        <text x="377" y="92" font-size="9" fill="#8b1a1a">↑½</text>
+        <text x="517" y="92" font-size="9" fill="#8b1a1a">↑½</text>
+        <text x="447" y="92" font-size="9" fill="#8b1a1a">↑3ª m</text>
+        <line class="bar-line" x1="600" y1="20" x2="600" y2="60"/>
+        <line class="bar-line" x1="603" y1="20" x2="603" y2="60"/>
+      </g>
+    </svg></div>
+
+    <!-- Escala 4: La menor melódica -->
+    <svg width="820" height="110" viewBox="0 0 820 110" style="margin-top:0.5rem">
+      <text x="5" y="68" font-size="50" font-family="serif" fill="#1a1208">𝄞</text>
+      <text x="42" y="15" class="staff-label" font-size="11">4. La menor melódica (↑ Fa♯–Sol♯ / ↓ natural)</text>
+      <g transform="translate(0,20)">
+        <line class="staff-line" x1="40" y1="20" x2="810" y2="20"/>
+        <line class="staff-line" x1="40" y1="30" x2="810" y2="30"/>
+        <line class="staff-line" x1="40" y1="40" x2="810" y2="40"/>
+        <line class="staff-line" x1="40" y1="50" x2="810" y2="50"/>
+        <line class="staff-line" x1="40" y1="60" x2="810" y2="60"/>
+        <line class="bar-line" x1="40" y1="20" x2="40" y2="60"/>
+
+        <!-- Ascendente -->
+        <ellipse cx="62" cy="45" rx="8" ry="5.5" class="note-head"/><text x="54" y="88" class="chord-label">La</text>
+        <ellipse cx="112" cy="40" rx="8" ry="5.5" class="note-head"/><text x="104" y="88" class="chord-label">Si</text>
+        <ellipse cx="162" cy="35" rx="8" ry="5.5" class="note-head"/><text x="154" y="88" class="chord-label">Do</text>
+        <ellipse cx="212" cy="30" rx="8" ry="5.5" class="note-head"/><text x="204" y="88" class="chord-label">Re</text>
+        <ellipse cx="262" cy="25" rx="8" ry="5.5" class="note-head"/><text x="254" y="88" class="chord-label">Mi</text>
+        <text x="298" y="23" font-size="13" fill="#8b1a1a">♯</text>
+        <ellipse cx="312" cy="20" rx="8" ry="5.5" class="note-head"/><text x="303" y="88" class="chord-label">Fa♯</text>
+        <text x="348" y="17" font-size="13" fill="#8b1a1a">♯</text>
+        <ellipse cx="362" cy="15" rx="8" ry="5.5" class="note-head"/><text x="353" y="88" class="chord-label">Sol♯</text>
+        <ellipse cx="412" cy="10" rx="8" ry="5.5" class="note-head"/><text x="404" y="88" class="chord-label">La↑</text>
+
+        <!-- Separador -->
+        <line stroke="#8b1a1a" stroke-width="1" stroke-dasharray="4,3" x1="435" y1="5" x2="435" y2="68"/>
+
+        <!-- Descendente (natural) -->
+        <ellipse cx="455" cy="10" rx="8" ry="5.5" class="note-head"/><text x="447" y="88" class="chord-label">La</text>
+        <ellipse cx="500" cy="15" rx="8" ry="5.5" class="note-head"/><text x="492" y="88" class="chord-label">Sol</text>
+        <ellipse cx="545" cy="20" rx="8" ry="5.5" class="note-head"/><text x="537" y="88" class="chord-label">Fa</text>
+        <ellipse cx="590" cy="25" rx="8" ry="5.5" class="note-head"/><text x="582" y="88" class="chord-label">Mi</text>
+        <ellipse cx="635" cy="30" rx="8" ry="5.5" class="note-head"/><text x="627" y="88" class="chord-label">Re</text>
+        <ellipse cx="680" cy="35" rx="8" ry="5.5" class="note-head"/><text x="672" y="88" class="chord-label">Do</text>
+        <ellipse cx="725" cy="40" rx="8" ry="5.5" class="note-head"/><text x="717" y="88" class="chord-label">Si</text>
+        <ellipse cx="770" cy="45" rx="8" ry="5.5" class="note-head"/><text x="762" y="88" class="chord-label">La↓</text>
+
+        <line class="bar-line" x1="798" y1="20" x2="798" y2="60"/>
+        <line class="bar-line" x1="801" y1="20" x2="801" y2="60"/>
+      </g>
+    </svg></div>
+  </div>
+
+  <!-- EJERCICIO 7 -->
+  <div class="exercise">
+    <div class="ex-title">(7) Fragmento musical en 7/8 — floreos y notas de paso</div>
+    <div class="ex-desc">3 compases en 7/8 (agrupación 3+2+2). Definición y uso de los ornamentos requeridos.</div>
+
+    <div class="cadence-grid">
+      <div class="cadence-card">
+        <h4>🎵 Floreo (ornamento)</h4>
+        <p>Nota auxiliar que gira alrededor de una nota principal: sube o baja un grado y <strong>regresa</strong> a la nota de partida. No es parte de la armonía.<br><br>
+        <strong>Ejemplo:</strong> nota principal <em>Mi</em> → floreo superior <em>Fa–Mi</em>, o floreo inferior <em>Re–Mi</em>.<br><br>
+        En el fragmento aparecen <strong>4 floreos</strong>, distribuidos en los tres compases.</p>
+      </div>
+      <div class="cadence-card">
+        <h4>🎵 Nota de paso</h4>
+        <p>Nota que <strong>enlaza por grado conjunto</strong> dos notas estructurales (del acorde) de distinta altura. Puede ser diatónica o cromática.<br><br>
+        <strong>Ejemplo:</strong> entre <em>Do</em> y <em>Mi</em> se inserta <em>Re</em> como nota de paso.<br><br>
+        En el fragmento aparecen <strong>3 notas de paso</strong>, una por compás aproximadamente.</p>
+      </div>
+    </div>
+
+    <div class="theory-box" style="margin-top:0.8rem; font-size:0.86rem; line-height:1.8">
+      <strong>Estructura del fragmento en 7/8</strong> (agrupación 3+2+2):<br>
+      · <strong>Compás 1</strong> — melodía ascendente Do–Re–Mi | Fa–Mi (floreo sup.) | Re–Mi (floreo inf.)<br>
+      · <strong>Compás 2</strong> — Sol–<em>La</em>–Si | Do–Si (floreo sup.) | <em>La</em>–Sol  &nbsp;<span style="color:#8b1a1a;font-style:italic">La = nota de paso</span><br>
+      · <strong>Compás 3</strong> — Mi·–<em>Fa</em>–Sol | La–Sol (floreo sup.) | Mi  &nbsp;<span style="color:#8b1a1a;font-style:italic">Fa = nota de paso</span><br><br>
+      <span style="color:#b8860b"><strong>F</strong></span> = Floreo &nbsp;·&nbsp; <span style="color:#8b1a1a; font-style:italic"><strong>NP</strong></span> = Nota de paso
+    </div>
+  </div>
+
+</div><!-- fin página 2 -->
+
+</body>
+</html>
